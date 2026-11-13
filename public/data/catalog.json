@@ -247,7 +247,7 @@
     {
       "default_branch": "master",
       "description": "Universal Minecraft egg for Pterodactyl, Pelican, and Feather Panel. Supports Vanilla, Paper, Purpur, Fabric, Forge, NeoForge, Velocity, Bedrock, and all 18+ server types.",
-      "forks": 0,
+      "forks": 1,
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
       "license": "NOASSERTION",
