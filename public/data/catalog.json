@@ -1,6 +1,6 @@
 {
   "org": "PotenFYR-Studios",
-  "generated_at": "2026-10-31T15:03:50Z",
+  "generated_at": "2026-12-06T11:10:13Z",
   "counts": {
     "collections": 4,
     "eggs": 4,
@@ -14,9 +14,9 @@
       "forks": 1,
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
-      "license": "NOASSERTION",
-      "open_issues": 2,
-      "pushed_at": "2026-10-31T15:03:50Z",
+      "license": "Apache-2.0",
+      "open_issues": 1,
+      "pushed_at": "2026-12-06T11:09:38Z",
       "repo": "Database-Eggs",
       "stars": 1,
       "topics": [
@@ -35,7 +35,7 @@
         "pterodactyl-panel"
       ],
       "url": "https://github.com/PotenFYR-Studios/Database-Eggs",
-      "upstream_sha": "06799b0e3a689af210c50cdaa2f153ef50803284",
+      "upstream_sha": "d3c282aa327319b9f671c28022837a270187bd2b",
       "eggs": [
         {
           "path": "egg-database-multi.json",
@@ -250,9 +250,9 @@
       "forks": 1,
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
-      "license": "NOASSERTION",
+      "license": "Apache-2.0",
       "open_issues": 0,
-      "pushed_at": "2026-10-13T19:12:49Z",
+      "pushed_at": "2026-12-06T11:09:57Z",
       "repo": "Minecraft-Eggs",
       "stars": 1,
       "topics": [
@@ -276,7 +276,7 @@
         "velocity"
       ],
       "url": "https://github.com/PotenFYR-Studios/Minecraft-Eggs",
-      "upstream_sha": "cca207293478ddf8d5c00f214c48567a7e1cc706",
+      "upstream_sha": "cc3931ff0c29667c3e982cc1fe398f0709ff2d93",
       "eggs": [
         {
           "path": "egg-minecraft-multi.json",
@@ -518,9 +518,9 @@
       "forks": 0,
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
-      "license": "NOASSERTION",
+      "license": "Apache-2.0",
       "open_issues": 0,
-      "pushed_at": "2026-10-23T21:18:35Z",
+      "pushed_at": "2026-12-06T11:10:05Z",
       "repo": "Prog-Language-Eggs",
       "stars": 1,
       "topics": [
@@ -540,7 +540,7 @@
         "rust-egg"
       ],
       "url": "https://github.com/PotenFYR-Studios/Prog-Language-Eggs",
-      "upstream_sha": "e13853e534e1e8d95844dde6d6e2aa25b2f4c7a5",
+      "upstream_sha": "f7e8277eb281e79030e2f7292125e1b09140a318",
       "eggs": [
         {
           "path": "egg-programming-multi.json",
@@ -825,9 +825,9 @@
       "forks": 0,
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
-      "license": "NOASSERTION",
+      "license": "Apache-2.0",
       "open_issues": 0,
-      "pushed_at": "2026-10-13T19:12:47Z",
+      "pushed_at": "2026-12-06T11:10:13Z",
       "repo": "Shell-Eggs",
       "stars": 1,
       "topics": [
@@ -840,7 +840,7 @@
         "shell"
       ],
       "url": "https://github.com/PotenFYR-Studios/Shell-Eggs",
-      "upstream_sha": "1584d04720511b08cf0944804281b7f8cc86cbc3",
+      "upstream_sha": "3088763b8b5f3d437c28ef2a2830a31c02d0b9a7",
       "eggs": [
         {
           "path": "egg-shell-multi.json",
