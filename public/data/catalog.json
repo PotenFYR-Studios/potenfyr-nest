@@ -1,6 +1,6 @@
 {
   "org": "PotenFYR-Studios",
-  "generated_at": "2026-12-06T11:33:06Z",
+  "generated_at": "2026-12-06T13:46:05Z",
   "counts": {
     "collections": 4,
     "eggs": 4,
@@ -15,8 +15,8 @@
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
       "license": "Apache-2.0",
-      "open_issues": 1,
-      "pushed_at": "2026-12-06T11:33:06Z",
+      "open_issues": 0,
+      "pushed_at": "2026-12-06T13:46:05Z",
       "repo": "Database-Eggs",
       "stars": 1,
       "topics": [
@@ -35,7 +35,7 @@
         "pterodactyl-panel"
       ],
       "url": "https://github.com/PotenFYR-Studios/Database-Eggs",
-      "upstream_sha": "28f492687aeb54c004ad85f08f007cba946da77d",
+      "upstream_sha": "33917fb95c97dbe9b44ce2c1cf54b6e78cd75089",
       "eggs": [
         {
           "path": "egg-database-multi.json",
