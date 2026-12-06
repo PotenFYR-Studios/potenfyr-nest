@@ -200,14 +200,21 @@ read [CONTRIBUTING.md](CONTRIBUTING.md). Security concerns go through
 [SECURITY.md](SECURITY.md): please do not open public issues for
 vulnerabilities.
 
-## 📜 Licensing
+## 📜 License
 
-This repository is licensed under the **Apache License 2.0 with the
-Commons Clause** (free to fork, modify and use, and to build around; not to
-sell as a product). Egg definitions keep their upstream licenses where
-applicable. See each repository's
-[LICENSE](https://github.com/PotenFYR-Studios/potenfyr-nest/blob/master/LICENSE)
-for details; **the LICENSE file is authoritative**, not this summary.
+**potenfyr-nest** is licensed under the **Apache License 2.0** with the **Commons Clause** condition, kept as two files:
+
+| File | What it holds |
+|:---|:---|
+| [`LICENSE`](LICENSE) | The Apache License 2.0, full and unmodified text |
+| [`COMMONS-CLAUSE`](COMMONS-CLAUSE) | The Commons Clause v1.0 condition that applies on top of it |
+
+- ✅ **Free** to use, study, fork, modify, self-host and redistribute, including commercially and inside larger products or services you build around it.
+- ❌ **Not allowed:** selling potenfyr-nest itself, or a product or service whose value derives entirely or substantially from it (paid hosting of potenfyr-nest alone included).
+- ❌ Using PotenFYR names, logos or trademarks to imply endorsement (Apache-2.0 §6).
+- 🥚 Mirrored egg definitions keep their upstream licenses where applicable.
+
+The two files are the authoritative legal text; this section is a plain-English summary.
 
 [![Commit activity](https://img.shields.io/github/commit-activity/m/PotenFYR-Studios/potenfyr-nest?style=flat-square&logo=git&labelColor=1c1e26&color=2ea043)](https://github.com/PotenFYR-Studios/potenfyr-nest/commits/master)
 [![Last commit](https://img.shields.io/github/last-commit/PotenFYR-Studios/potenfyr-nest/master?style=flat-square&logo=git&labelColor=1c1e26&color=8b5cf6)](https://github.com/PotenFYR-Studios/potenfyr-nest/commits/master)
@@ -229,9 +236,9 @@ Contributions make the open-source community such an amazing place to learn, ins
 </a>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/FYRwall/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/FYRwall/output/github-snake.svg" />
-  <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/PotenFYR-Studios/FYRwall/output/github-snake.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/.github/output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PotenFYR-Studios/.github/output/github-snake.svg" />
+  <img alt="Contribution snake animation" src="https://raw.githubusercontent.com/PotenFYR-Studios/.github/output/github-snake.svg" width="100%" />
 </picture>
 
 ---
@@ -239,12 +246,12 @@ Contributions make the open-source community such an amazing place to learn, ins
 ## ⭐ Star History
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=potenfyr-studios/.github,potenfyr-studios/.web,potenfyr-studios/AuthCore,potenfyr-studios/CustomDamageNumbers,potenfyr-studios/Database-Eggs,potenfyr-studios/EchoingDeaths,potenfyr-studios/FYRwall,potenfyr-studios/HBS-Tool,potenfyr-studios/LinkFYR,potenfyr-studios/Minecraft-Eggs,potenfyr-studios/OrbyNode,potenfyr-studios/PteroOps-MCP,potenfyr-studios/Prog-Language-Eggs,potenfyr-studios/Shell-Eggs,potenfyr-studios/VigilFYR,potenfyr-studios/discord-botlists,potenfyr-studios/ojaj,potenfyr-studios/potenfyr-nest,potenfyr-studios/statfyr&type=Date&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=potenfyr-studios/.github,potenfyr-studios/.web,potenfyr-studios/AuthCore,potenfyr-studios/CustomDamageNumbers,potenfyr-studios/Database-Eggs,potenfyr-studios/EchoingDeaths,potenfyr-studios/FYRwall,potenfyr-studios/HBS-Tool,potenfyr-studios/LinkFYR,potenfyr-studios/Minecraft-Eggs,potenfyr-studios/OrbyNode,potenfyr-studios/PteroOps-MCP,potenfyr-studios/Prog-Language-Eggs,potenfyr-studios/Shell-Eggs,potenfyr-studios/VigilFYR,potenfyr-studios/discord-botlists,potenfyr-studios/ojaj,potenfyr-studios/potenfyr-nest,potenfyr-studios/statfyr&type=Date" />
-  <img alt="Star history chart for all PotenFYR Studios public repositories" src="https://api.star-history.com/svg?repos=potenfyr-studios/.github,potenfyr-studios/.web,potenfyr-studios/AuthCore,potenfyr-studios/CustomDamageNumbers,potenfyr-studios/Database-Eggs,potenfyr-studios/EchoingDeaths,potenfyr-studios/FYRwall,potenfyr-studios/HBS-Tool,potenfyr-studios/LinkFYR,potenfyr-studios/Minecraft-Eggs,potenfyr-studios/OrbyNode,potenfyr-studios/PteroOps-MCP,potenfyr-studios/Prog-Language-Eggs,potenfyr-studios/Shell-Eggs,potenfyr-studios/VigilFYR,potenfyr-studios/discord-botlists,potenfyr-studios/ojaj,potenfyr-studios/potenfyr-nest,potenfyr-studios/statfyr&type=Date" width="80%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=PotenFYR-Studios/potenfyr-nest&type=Date&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=PotenFYR-Studios/potenfyr-nest&type=Date" />
+  <img alt="Star history chart for potenfyr-nest" src="https://api.star-history.com/svg?repos=PotenFYR-Studios/potenfyr-nest&type=Date" width="80%" />
 </picture>
 
-Every public PotenFYR Studios repository on one live chart, served by [star-history.com](https://star-history.com).
+Live star history for **potenfyr-nest**, served by [star-history.com](https://star-history.com).
 
 ---
 
