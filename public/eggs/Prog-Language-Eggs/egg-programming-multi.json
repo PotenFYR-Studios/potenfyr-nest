@@ -309,7 +309,7 @@
     },
     {
       "name": "Runtime Version",
-      "description": "Version of the primary runtime: 22 | 22.1 | 22.1.4 or keywords latest, stable, lts, alpha, beta, rc, preview, nightly. Validated & resolved from live upstream feeds. 'latest' resolves once, then pins to the exact version; set to 'auto-detect' to re-resolve.",
+      "description": "Version of the primary runtime: 22 | 22.1 | 22.1.4 | 1.28rc1 or keywords latest, stable, lts, alpha, beta, rc, preview, nightly. Validated & resolved from live upstream feeds. 'latest' resolves once, then pins to the exact version; set to 'auto-detect' to re-resolve.",
       "env_variable": "RUNTIME_VERSION",
       "default_value": "latest",
       "user_viewable": true,

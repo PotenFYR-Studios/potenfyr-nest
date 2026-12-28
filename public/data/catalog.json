@@ -1,6 +1,6 @@
 {
   "org": "PotenFYR-Studios",
-  "generated_at": "2026-12-06T13:46:05Z",
+  "generated_at": "2026-12-28T10:02:49Z",
   "counts": {
     "collections": 4,
     "eggs": 4,
@@ -519,8 +519,8 @@
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
       "license": "Apache-2.0",
-      "open_issues": 0,
-      "pushed_at": "2026-12-06T11:10:05Z",
+      "open_issues": 1,
+      "pushed_at": "2026-12-28T10:02:49Z",
       "repo": "Prog-Language-Eggs",
       "stars": 1,
       "topics": [
@@ -540,7 +540,7 @@
         "rust-egg"
       ],
       "url": "https://github.com/PotenFYR-Studios/Prog-Language-Eggs",
-      "upstream_sha": "f7e8277eb281e79030e2f7292125e1b09140a318",
+      "upstream_sha": "85fb08b89a744971bc4774b70ed7d59505703922",
       "eggs": [
         {
           "path": "egg-programming-multi.json",
