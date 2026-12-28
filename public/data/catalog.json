@@ -1,6 +1,6 @@
 {
   "org": "PotenFYR-Studios",
-  "generated_at": "2026-12-28T10:02:49Z",
+  "generated_at": "2026-12-28T14:38:35Z",
   "counts": {
     "collections": 4,
     "eggs": 4,
@@ -519,8 +519,8 @@
       "homepage": "https://docs.potenfyr.in",
       "language": "Shell",
       "license": "Apache-2.0",
-      "open_issues": 1,
-      "pushed_at": "2026-12-28T10:02:49Z",
+      "open_issues": 0,
+      "pushed_at": "2026-12-28T14:38:35Z",
       "repo": "Prog-Language-Eggs",
       "stars": 1,
       "topics": [
@@ -540,7 +540,7 @@
         "rust-egg"
       ],
       "url": "https://github.com/PotenFYR-Studios/Prog-Language-Eggs",
-      "upstream_sha": "85fb08b89a744971bc4774b70ed7d59505703922",
+      "upstream_sha": "61416c51f4b1e9ab03c3ed56458b2dced046bb8a",
       "eggs": [
         {
           "path": "egg-programming-multi.json",
@@ -548,7 +548,7 @@
           "name": "Prog-Language Eggs",
           "description": "Prog-Language Eggs - one egg for 50+ programming languages with package managers, auto-detection, memory tuning, and Dev Watch mode.",
           "author": "support@potenfyr.in",
-          "exported_at": "2026-09-20T00:00:00+00:00",
+          "exported_at": "2026-12-28T00:00:00+00:00",
           "images": [
             {
               "name": "Multi-Language (50+ Languages)",
