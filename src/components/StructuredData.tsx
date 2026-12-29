@@ -41,7 +41,7 @@ export function StructuredData() {
       applicationCategory: "ServerApplication",
       operatingSystem: "Docker, Linux",
       description: e.description || `${e.name} multi egg by PotenFYR Studios.`,
-      url: `${c.url}/blob/${c.default_branch}/${e.path}`,
+      url: `${c.url}/blob/${c.default_branch}/${e.path.split("/").map(encodeURIComponent).join("/")}`,
       downloadUrl: `${SITE}${e.local.replace(/^public\//, "")}`,
       author: { "@type": "Organization", name: "PotenFYR Studios", url: "https://potenfyr.in" },
       license: c.license || "MIT",
@@ -93,7 +93,7 @@ export function StructuredData() {
     <script
       type="application/ld+json"
       // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }}
     />
   );
 }

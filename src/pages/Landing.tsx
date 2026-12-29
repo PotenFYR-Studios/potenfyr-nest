@@ -11,11 +11,12 @@ import {
   Database,
   Terminal,
   Blocks,
+  SquareTerminal,
   Cpu,
   Package,
 } from "lucide-react";
 import { useNestData } from "../lib/useNestData";
-import { catalogSeed, describeFor, eggHay, starsFor } from "../lib/data";
+import { catalogSeed, describeFor, filterCollections, starsFor } from "../lib/data";
 import type { Collection, Egg } from "../lib/types";
 import {
   DotPattern,
@@ -44,16 +45,22 @@ const PANELS = [
   "railway",
 ];
 
-const CATEGORIES = [
+const CATEGORY_STYLES = [
   { id: "all", label: "All Multi Eggs", icon: Blocks },
   { id: "Database-Eggs", label: "Databases", icon: Database },
   { id: "Minecraft-Eggs", label: "Minecraft", icon: Gamepad2 },
   { id: "Prog-Language-Eggs", label: "Languages", icon: Terminal },
+  { id: "Shell-Eggs", label: "Shell", icon: SquareTerminal },
 ];
 
 export default function Landing() {
   const { catalog: fetched, error, live, liveState } = useNestData();
   const catalog = fetched ?? catalogSeed;
+  const categories = [
+    CATEGORY_STYLES[0],
+    ...catalog.collections.map(({ repo }) => CATEGORY_STYLES.find(c => c.id === repo)
+      ?? { id: repo, label: repo.replace(/-Eggs$/i, ""), icon: Package }),
+  ];
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<string>("all");
   const [viewMode, setViewMode] = useState<"grid" | "showcase">("grid");
@@ -66,30 +73,13 @@ export default function Landing() {
       : document.title;
   }, [fetched]);
 
-  // Filtered collections
-  const visibleCollections = useMemo(() => {
-    return catalog.collections.filter((c) => {
-      if (tab !== "all" && c.repo !== tab) return false;
-      if (!query) return true;
-      const q = query.toLowerCase();
-      return c.eggs.some((e) => eggHay(c, e).includes(q));
-    });
-  }, [catalog, tab, query]);
-
-  // Flattened eggs for the unified Grid Matrix view
-  const allEggsList = useMemo(() => {
-    return visibleCollections.flatMap((c) =>
-      c.eggs
-        .filter((e) => {
-          if (!query) return true;
-          return eggHay(c, e).includes(query.toLowerCase());
-        })
-        .map((e) => ({
-          egg: e,
-          collection: c,
-        }))
-    );
-  }, [visibleCollections, query]);
+  const visibleCollections = useMemo(
+    () => filterCollections(catalog.collections, tab, query),
+    [catalog, tab, query]
+  );
+  const allEggsList = visibleCollections.flatMap((collection) =>
+    collection.eggs.map((egg) => ({ egg, collection }))
+  );
 
   return (
     <div className="min-h-screen bg-[#0b0d14] text-[#e8eaf2]">
@@ -190,7 +180,7 @@ export default function Landing() {
               />
             </span>
             <span>
-              {liveState === "live" && "Live: GitHub metadata synchronized in real-time"}
+              {liveState === "live" && "GitHub metadata refreshed every 5 minutes"}
               {liveState === "fallback" && "Showing synced catalog snapshot"}
               {liveState === "pending" && "Connecting to live GitHub API…"}
             </span>
@@ -220,9 +210,9 @@ export default function Landing() {
         </section>
 
         {/* Filter, Search & View Controls */}
-        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="mb-8 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
           {/* Search bar */}
-          <label className="relative flex-1 max-w-md">
+          <label className="relative w-full xl:flex-1">
             <span className="sr-only">Search eggs</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6a7089]" aria-hidden />
             <input
@@ -239,8 +229,8 @@ export default function Landing() {
 
           {/* Category Tabs & View Switcher */}
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#151828] p-1" role="tablist">
-              {CATEGORIES.map((cat) => {
+            <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#151828] p-1" role="group" aria-label="Collection">
+              {categories.map((cat) => {
                 const Icon = cat.icon;
                 const active = tab === cat.id;
                 const count =
@@ -251,8 +241,7 @@ export default function Landing() {
                   <button
                     key={cat.id}
                     type="button"
-                    role="tab"
-                    aria-selected={active}
+                    aria-pressed={active}
                     onClick={() => setTab(cat.id)}
                     className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                       active
@@ -271,9 +260,10 @@ export default function Landing() {
             </div>
 
             {/* Grid / Showcase Toggle */}
-            <div className="hidden sm:flex items-center rounded-xl border border-white/10 bg-[#151828] p-1">
+            <div className="flex items-center rounded-xl border border-white/10 bg-[#151828] p-1">
               <button
                 type="button"
+                aria-pressed={viewMode === "grid"}
                 onClick={() => setViewMode("grid")}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                   viewMode === "grid"
@@ -287,6 +277,7 @@ export default function Landing() {
               </button>
               <button
                 type="button"
+                aria-pressed={viewMode === "showcase"}
                 onClick={() => setViewMode("showcase")}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                   viewMode === "showcase"
@@ -311,7 +302,7 @@ export default function Landing() {
 
         {/* Results summary */}
         <div className="mb-6 flex items-center justify-between text-xs font-mono text-[#9aa0b4]">
-          <span>
+          <span role="status">
             Showing <b className="text-white">{allEggsList.length}</b> multi egg{allEggsList.length === 1 ? "" : "s"}
           </span>
           {query && (
@@ -346,7 +337,7 @@ export default function Landing() {
           <div className="flex flex-col gap-8">
             {visibleCollections.map((c) => (
               <div key={c.repo} className="space-y-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <h2 className="text-xl font-bold text-white tracking-tight">{c.repo}</h2>
                     <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 font-mono text-xs text-[#9aa0b4]">

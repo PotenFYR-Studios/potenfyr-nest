@@ -2,6 +2,7 @@ export interface EggVariable {
   name: string;
   env_variable: string;
   default_value: string;
+  required?: boolean;
 }
 
 export interface EggImage {

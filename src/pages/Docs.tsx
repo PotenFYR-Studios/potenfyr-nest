@@ -1,9 +1,10 @@
+import { catalogSeed } from "../lib/data";
 import { Search, LayoutGrid, ListFilter, ScanSearch, Download } from "lucide-react";
 import { CodeBlock } from "../components/CodeBlock";
 import { PageShell } from "./PageShell";
 
-const CURL_EXAMPLE = `curl -sSL -o egg-database-multi.json \\
-  "https://raw.githubusercontent.com/PotenFYR-Studios/Database-Eggs/main/egg-database-multi.json"`;
+const CURL_EXAMPLE = `curl -fsSL -o egg-database-multi.json \\
+  "https://raw.githubusercontent.com/PotenFYR-Studios/Database-Eggs/master/egg-database-multi.json"`;
 
 const DOCKER_EXAMPLE = `docker run -d --name mydb \\
   -e DATABASE_TYPE=mariadb \\
@@ -11,11 +12,9 @@ const DOCKER_EXAMPLE = `docker run -d --name mydb \\
   -p 3306:3306 \\
   ghcr.io/potenfyr-studios/database-eggs:latest`;
 
-const IMAGES: Array<[string, string, string]> = [
-  ["Multi Database", "ghcr.io/potenfyr-studios/database-eggs:latest", "https://github.com/PotenFYR-Studios/Database-Eggs"],
-  ["Multi Minecraft", "ghcr.io/potenfyr-studios/minecraft-eggs:latest", "https://github.com/PotenFYR-Studios/Minecraft-Eggs"],
-  ["Prog-Language", "ghcr.io/potenfyr-studios/prog-language-eggs:latest", "https://github.com/PotenFYR-Studios/Prog-Language-Eggs"],
-];
+const IMAGES = catalogSeed.collections.flatMap((c) =>
+  c.eggs.flatMap((egg) => egg.images.map(({ uri }) => [egg.name, uri, c.url]))
+);
 
 export default function DocsPage() {
   return (
@@ -52,7 +51,7 @@ export default function DocsPage() {
         </li>
         <li>
           <strong className="text-[#e8eaf2]">Category tabs</strong> filter by collection: Databases, Minecraft,
-          Languages, or everything at once.
+          Languages, Shell, or everything at once.
         </li>
         <li>
           <LayoutGrid className="mr-1 inline h-4 w-4 text-[#8b5cf6]" aria-hidden />
@@ -63,7 +62,10 @@ export default function DocsPage() {
         <li>
           <ScanSearch className="mr-1 inline h-4 w-4 text-[#8b5cf6]" aria-hidden />
           <strong className="text-[#e8eaf2]">Inspect</strong> an egg card to open the detail modal: every variable
-          with its env var and default, the Docker image list, startup command, features and sync metadata.
+          with its environment key and default, Docker images and the full startup command.
+          Select <strong>Required only</strong> to show variables marked unconditionally required.
+          The Panel Install Guide lists feature flags, the last push date and the synced revision.
+          Press <kbd>Esc</kbd> to return to the catalog.
         </li>
         <li>
           <Download className="mr-1 inline h-4 w-4 text-[#8b5cf6]" aria-hidden />
@@ -95,7 +97,7 @@ export default function DocsPage() {
           and use its <strong className="text-[#e8eaf2]">egg import</strong> option: upload the JSON file, or paste
           its raw URL:
           <code className="doc-code ml-1">
-            https://raw.githubusercontent.com/PotenFYR-Studios/&lt;Collection&gt;/main/&lt;egg&gt;.json
+            https://raw.githubusercontent.com/PotenFYR-Studios/&lt;Collection&gt;/&lt;branch&gt;/&lt;egg&gt;.json
           </code>
           . This works the same on Pterodactyl, Pelican and Feather Panel.
         </li>
@@ -178,7 +180,7 @@ export default function DocsPage() {
         </table>
       </div>
       <p className="mt-3">
-        Real annotated snippets from all three collections live on the{" "}
+        Annotated egg excerpts are available on the{" "}
         <a className="doc-link" href="/examples">
           examples page
         </a>

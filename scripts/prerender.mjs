@@ -28,7 +28,7 @@ const cards = catalog.collections
         .map(
           (e) => `
         <li>
-          <h3><a href="${esc(c.url)}/blob/${esc(c.default_branch)}/${esc(e.path)}">${esc(e.name)}</a></h3>
+          <h3><a href="${esc(c.url)}/blob/${esc(c.default_branch)}/${esc(e.path.split("/").map(encodeURIComponent).join("/"))}">${esc(e.name)}</a></h3>
           <p>${esc(e.description)}</p>
           <p>Panel support: ${esc(c.topics.join(", "))}. Variables: ${e.variables.map((v) => esc(v.env_variable)).join(", ")}.</p>
         </li>`,
@@ -98,7 +98,7 @@ const graph = [
       applicationCategory: "ServerApplication",
       operatingSystem: "Docker, Linux",
       description: e.description || `${e.name} multi egg by PotenFYR Studios.`,
-      url: `${c.url}/blob/${c.default_branch}/${e.path}`,
+      url: `${c.url}/blob/${c.default_branch}/${e.path.split("/").map(encodeURIComponent).join("/")}`,
       downloadUrl: `${SITE}${e.local.replace(/^public\//, "")}`,
       author: { "@type": "Organization", name: "PotenFYR Studios", url: "https://potenfyr.in" },
       license: c.license || "MIT",
@@ -116,7 +116,7 @@ const graph = [
     })),
   },
 ];
-const jsonLd = `<script type="application/ld+json">${JSON.stringify(graph)}</script>`;
+const jsonLd = `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;
 
 // The React app replaces #root content on mount; crawlers without JS read this.
 const out = html

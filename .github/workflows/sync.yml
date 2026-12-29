@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
+      revision: ${{ steps.sync.outputs.revision }}
       changed: ${{ steps.sync.outputs.changed }}
     permissions:
       contents: write # commit the regenerated catalog and push to master
@@ -35,13 +36,13 @@ jobs:
 
       - name: Sync catalog, egg mirrors and README
         id: sync
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before=$(git rev-parse HEAD)
           bash scripts/sync-eggs.sh
-          if git rev-parse 'HEAD@{1}' >/dev/null 2>&1 && git diff --quiet 'HEAD@{1}' HEAD; then
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if git diff --quiet "$before" HEAD; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -63,6 +64,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.sync.outputs.revision }}
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2

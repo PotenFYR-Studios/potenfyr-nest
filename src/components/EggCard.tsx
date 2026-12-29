@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useCopy } from "../lib/useCopy";
 import { MagicCard } from "./magicui";
 import type { Collection, Egg, LiveRepo } from "../lib/types";
-import { pushedFor, starsFor } from "../lib/data";
+import { pushedFor, rawEggUrl, starsFor } from "../lib/data";
 import { Download, Sliders, Copy, Check, HardDrive, Cpu, Terminal, Sparkles } from "lucide-react";
 
 export function relTime(iso: string) {
@@ -36,8 +36,10 @@ interface EggCardProps {
 }
 
 export function EggCard({ egg, collection, live, onInspect, mode = "grid" }: EggCardProps) {
-  const [copied, setCopied] = useState(false);
-  const eggUrl = `${collection.url}/blob/${collection.default_branch || "main"}/${egg.path}`;
+  const { copiedKey, copyText } = useCopy();
+  const rawUrl = rawEggUrl(collection, egg);
+  const copied = copiedKey === rawUrl;
+  const eggUrl = `${collection.url}/blob/${collection.default_branch || "main"}/${egg.path.split("/").map(encodeURIComponent).join("/")}`;
   const downloadUrl = `./${egg.local.replace(/^public\//, "")}`;
   const pushed = pushedFor(collection, live);
 
@@ -45,6 +47,7 @@ export function EggCard({ egg, collection, live, onInspect, mode = "grid" }: Egg
   const isDb = egg.name.toLowerCase().includes("database") || collection.repo.includes("Database");
   const isMc = egg.name.toLowerCase().includes("minecraft") || collection.repo.includes("Minecraft");
 
+  const isLanguage = collection.repo === "Prog-Language-Eggs";
   const theme = isDb
     ? {
         icon: "🗄️",
@@ -65,19 +68,12 @@ export function EggCard({ egg, collection, live, onInspect, mode = "grid" }: Egg
       }
     : {
         icon: "⚡",
-        tag: "Universal Runtime",
+        tag: isLanguage ? "Universal Runtime" : collection.repo.replace(/-Eggs$/i, ""),
         accent: "from-pink-500 to-amber-500",
         cardGlow: "rgba(236, 72, 153, 0.05)",
         highlightBadge: "border-pink-500/30 bg-pink-500/10 text-pink-300",
-        featureTag: "50+ Runtimes & Dev Watch",
+        featureTag: isLanguage ? "50+ Runtimes & Dev Watch" : egg.name,
       };
-
-  const copyEggLink = () => {
-    const rawUrl = `https://raw.githubusercontent.com/PotenFYR-Studios/${collection.repo}/${collection.default_branch || "main"}/${egg.path}`;
-    navigator.clipboard.writeText(rawUrl);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   const primaryImage = egg.images[0]?.name || "Universal Docker Image";
 
@@ -198,7 +194,7 @@ export function EggCard({ egg, collection, live, onInspect, mode = "grid" }: Egg
                 </a>
                 <button
                   type="button"
-                  onClick={copyEggLink}
+                  onClick={() => copyText(rawUrl)}
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}

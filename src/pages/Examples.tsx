@@ -10,7 +10,7 @@ import { PageShell } from "./PageShell";
 const DB_EGG = `{
   "meta": {
     "version": "PTDL_v2",
-    "update_url": "https://raw.githubusercontent.com/PotenFYR-Studios/Database-Eggs/main/egg-database-multi.json"
+    "update_url": "https://raw.githubusercontent.com/PotenFYR-Studios/Database-Eggs/master/egg-database-multi.json"
   },
   "name": "Multi Database",
   "author": "support@potenfyr.in",
@@ -36,7 +36,7 @@ const DB_EGG = `{
 const MC_EGG = `{
   "meta": {
     "version": "PTDL_v2",
-    "update_url": "https://raw.githubusercontent.com/PotenFYR-Studios/Minecraft-Eggs/main/egg-minecraft-multi.json"
+    "update_url": "https://raw.githubusercontent.com/PotenFYR-Studios/Minecraft-Eggs/master/egg-minecraft-multi.json"
   },
   "name": "Multi Minecraft",
   "docker_images": {
@@ -55,7 +55,7 @@ const MC_EGG = `{
 const PROG_EGG = `{
   "meta": {
     "version": "PTDL_v2",
-    "update_url": "https://raw.githubusercontent.com/PotenFYR-Studios/Prog-Language-Eggs/main/egg-programming-multi.json"
+    "update_url": "https://raw.githubusercontent.com/PotenFYR-Studios/Prog-Language-Eggs/master/egg-programming-multi.json"
   },
   "name": "Prog-Language Eggs",
   "description": "Prog-Language Eggs - one egg for 50+ programming languages with package managers, auto-detection, memory tuning, and Dev Watch mode.",
@@ -77,8 +77,8 @@ const PROG_EGG = `{
   ]
 }`;
 
-const CURL_EXAMPLE = `curl -sSL -o egg-database-multi.json \\
-  "https://raw.githubusercontent.com/PotenFYR-Studios/Database-Eggs/main/egg-database-multi.json"`;
+const CURL_EXAMPLE = `curl -fsSL -o egg-database-multi.json \\
+  "https://raw.githubusercontent.com/PotenFYR-Studios/Database-Eggs/master/egg-database-multi.json"`;
 
 interface Example {
   id: string;
@@ -157,7 +157,7 @@ export default function ExamplesPage() {
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
             <a
               className="doc-link"
-              href={`https://github.com/PotenFYR-Studios/${ex.repo}/blob/main/${ex.file}`}
+              href={`https://github.com/PotenFYR-Studios/${ex.repo}/blob/master/${ex.file}`}
               target="_blank"
               rel="noopener"
             >

@@ -54,7 +54,7 @@ a `tests/` directory, run what's in there too.
 
 ### New collections
 
-Create an org repo named `Something-Eggs` and the sync discovers it
+Create a public org repo named `Something-Eggs` and the sync discovers it
 automatically. Repos outside that naming convention, or needing a pinned
 branch, are registered in `egg-sources.json` (see the README).
 
@@ -75,7 +75,7 @@ every sync run:
 - `public/data/catalog.json` and `public/eggs/**` (by `scripts/sync-eggs.sh`)
 - `generated/catalog.seed.ts` (same script)
 
-To regenerate locally after `gh auth login`:
+To regenerate locally with Node.js 20+, Bash and jq (anonymous public reads):
 
 ```bash
 DRY_RUN=1 bash scripts/sync-eggs.sh   # regenerate without committing

@@ -58,7 +58,7 @@ Railway and Render.
 
 ### 📦 Collections
 
-Auto-discovered from the org (any repo whose name ends in `-Eggs`):
+Public collections discovered in the organization or listed in the manifest:
 
 <!-- NEST:START:catalog -->
 | 🗂️ Collection | About | Stars | Last push |
@@ -84,6 +84,7 @@ and deployed to GitHub Pages by the sync workflow.
 - prerendered catalog and JSON-LD ship in the initial HTML (SEO + AI search)
 - live stars, descriptions and push times from the GitHub API on every visit
 - search across eggs, variables and engines; per-collection filters
+- inspect required variables, full startup commands and the synced source revision
 - one-click `egg.json` download per card, straight from this repo
 - `/about` · `/docs` · `/examples` pages with per-route SEO meta and JSON-LD
 - relative asset paths only, so a future custom domain needs no code change
@@ -102,17 +103,21 @@ bun run preview            # serve the production build locally
 `scripts/sync-eggs.sh`, driven by `.github/workflows/sync.yml`:
 
 - triggers: every 30 minutes, manual dispatch, pushes to `master`
-- resolves the source list: `egg-sources.json` entries + org discovery
-- fetches each collection's metadata and a shallow clone (read-only,
-  upstream repos are never written to)
+- pages through the public organization listing for active `Eggs` and `*-Eggs`
+  repositories, plus explicit public sources in `egg-sources.json`
+- uses anonymous GitHub API and raw requests. Each recursive tree and its JSON
+  files come from one commit. Only regular files are considered
+- rechecks public membership and repository identity before generating outputs
 - mirrors every egg definition verbatim into `public/eggs/<Repo>/`
 - rebuilds `public/data/catalog.json` and `generated/catalog.seed.ts`
 - refreshes the `NEST:START/END` blocks in this README
-- each collection syncs independently; a failing upstream never blocks the rest
+- removes stale mirrors, including excluded and formerly public sources
+- aborts before publishing on incomplete trees, rate limits, or fetch failures
+  for still-public sources. The last successful site remains until a successful sync
 - output is deterministic: unchanged upstreams commit nothing, and Pages
   redeploys only when the catalog actually changed
 
-Local use (after `gh auth login`):
+Local use requires Node.js 20+, Bash, jq and Git. Discovery needs no credentials.
 
 ```bash
 bash scripts/sync-eggs.sh            # regenerate everything, commit and push
@@ -121,7 +126,7 @@ DRY_RUN=1 bash scripts/sync-eggs.sh  # regenerate only, no commit or push
 
 ## ➕ Adding a new egg or collection
 
-Create a repository in the org named `Something-Eggs`, for example
+Create a public repository in the org named `Something-Eggs`, for example
 `SteamCMD-Eggs`, `Shell-Eggs` or `Proxies-Eggs`. That is the whole process.
 The next sync run (at most 30 minutes later) discovers the repo, mirrors its
 egg JSON, updates the catalog, README and site. Any `*.json` file containing
@@ -149,8 +154,9 @@ branch, go into `egg-sources.json` instead.
 
 - `org` · org to discover and harvest from
 - `exclude` · repo names (case-insensitive) never cataloged
-- `sources` · explicit entries; `repo` required, `dir` defaults to the repo
-  name, `ref` defaults to the upstream default branch
+- `sources` · explicit entries must also appear in the public listing. `repo` is required,
+  `dir` names the local mirror directory (default is the repo name), and `ref`
+  defaults to the upstream default branch
 
 ## 🗂️ Layout
 
