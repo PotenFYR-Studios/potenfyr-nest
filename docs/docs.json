@@ -318,6 +318,91 @@
           "alt": "potenfyr-nest · Egg collections"
         }
       ]
+    },
+    {
+      "slug": "project-reference",
+      "title": "potenfyr-nest reference",
+      "summary": "One nest for every multi egg. The PotenFYR-Nest is the official catalog and distribution hub for every *-Eggs collection the studio publishes. It keeps a synced catalog of the eggs, their variables and versions, serves them over a fast Vite + React 19 site, and lets you download a production-ready egg.json directly.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One nest for every multi egg. The PotenFYR-Nest is the official catalog and distribution hub for every *-Eggs collection the studio publishes. It keeps a synced catalog of the eggs, their variables and versions, serves them over a fast Vite + React 19 site, and lets you download a production-ready egg.json directly."
+        },
+        {
+          "type": "heading",
+          "text": "Why the nest exists"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "One download URL per egg - each collection mirrors its egg.json files verbatim into public/eggs/, the nest serves them.",
+            "Auto-refresh - a sync workflow runs in GitHub Actions, re-scans the source repos every 30 minutes and regenerates the full catalog: stats, versions, topics and stars.",
+            "Panel-native - the catalog JSON and catalog seed module are both directly consumed by most panel import flows."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "What the catalog shows"
+        },
+        {
+          "type": "paragraph",
+          "text": "For every egg in every collection, the site lists the name, description, per-collection source repository, stars, last push time, tags and language, and a direct download button. Data is a deterministic structure derived from the source repos, so every egg definition lives at exactly one place in the catalog."
+        },
+        {
+          "type": "heading",
+          "text": "A huge catalog, kept calm"
+        },
+        {
+          "type": "paragraph",
+          "text": "The site includes a search box, category filters, keyboard navigation and direct links back to the source repository. Every egg card links out to the collection repo, release page and direct JSON so you can always verify that you're importing the version you expect."
+        },
+        {
+          "type": "heading",
+          "text": "Getting started"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open the nest site (https://nest.potenfyr.in).",
+            "Use search (type in a keyword like redis) or the collection filter.",
+            "Click the download button on the card you want - you get an egg.json ready for your panel's import dialog.",
+            "In your panel: create a new server, choose \"Import egg\", paste the JSON, fill the required variables. The site itself needs no admin: it's rebuilt from upstream repos by the sync workflow, over GitHub Pages."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Source and contributions"
+        },
+        {
+          "type": "paragraph",
+          "text": "This repo is the catalog mirror. If you want to change an egg, open a pull request in its *-Eggs collection - the next sync picks it up automatically. See the CONTRIBUTING.md and SECURITY.md in each collection for details."
+        },
+        {
+          "type": "heading",
+          "text": "Layout reference"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Column 1",
+            "Column 2"
+          ],
+          "rows": [
+            [
+              "public/eggs/",
+              "Verbatim egg JSON per collection"
+            ],
+            [
+              "public/data/catalog.json",
+              "The auto-generated catalog"
+            ],
+            [
+              ".github/workflows/sync.yml",
+              "The scheduled sync + rebuild workflow"
+            ]
+          ]
+        }
+      ]
     }
   ],
   "logo": "assets/logo.png"
