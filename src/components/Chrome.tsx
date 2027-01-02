@@ -23,7 +23,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-6">
         <a href="/" className="group flex shrink-0 items-center gap-2.5 font-mono text-lg font-bold">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/10 text-xl shadow-inner transition-transform group-hover:scale-105">
-            🥚
+            <img alt="" width="32" height="32" src="/favicon.png" />
           </span>
           <span>
             PotenFYR&nbsp;<span className="grad-text">Nest</span>
@@ -96,7 +96,7 @@ export function SiteFooter() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div>
             <div className="font-mono text-base font-bold text-white flex items-center justify-center md:justify-start gap-2">
-              <span>🥚</span>
+              <span><img alt="" width="32" height="32" src="/favicon.png" /></span>
               <span>PotenFYR Nest</span>
             </div>
             <p className="mt-1 text-xs text-[#9aa0b4] max-w-md">

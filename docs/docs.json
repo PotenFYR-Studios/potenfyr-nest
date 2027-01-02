@@ -1,0 +1,324 @@
+{
+  "$schema": "https://docs.potenfyr.in/docs.schema.json",
+  "category": "Hosting Eggs",
+  "pages": [
+    {
+      "slug": "overview",
+      "title": "potenfyr-nest",
+      "summary": "Browse, inspect and download PotenFYR hosting templates in one catalog.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Architecture"
+        },
+        {
+          "type": "architecture",
+          "stages": [
+            "Egg repositories",
+            "Sync script",
+            "Published catalog"
+          ]
+        },
+        {
+          "type": "source",
+          "path": "scripts/sync-eggs.sh",
+          "text": "Explore the implementation"
+        },
+        {
+          "type": "heading",
+          "text": "Configuration"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Setting",
+            "Purpose"
+          ],
+          "rows": [
+            [
+              "org",
+              "Organization to inspect for egg repositories."
+            ],
+            [
+              "exclude",
+              "Names to omit during discovery."
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "json",
+          "text": "{\n  \"org\": \"PotenFYR-Studios\",\n  \"exclude\": [],\n  \"sources\": []\n}"
+        },
+        {
+          "type": "source",
+          "path": "egg-sources.json",
+          "text": "Configuration reference"
+        },
+        {
+          "type": "heading",
+          "text": "Verification"
+        },
+        {
+          "type": "details",
+          "title": "How do I check the result?",
+          "text": "After the sync completes, find an egg in the catalog and compare its download link with the source repository."
+        },
+        {
+          "type": "heading",
+          "text": "Workflows"
+        },
+        {
+          "type": "source",
+          "path": ".github/workflows/sync.yml",
+          "text": "Sync Eggs and Deploy Site"
+        }
+      ]
+    },
+    {
+      "slug": "operator-guide",
+      "title": "Inspect an egg before importing it",
+      "summary": "Follow a first run, verify the result and diagnose a common failure in potenfyr-nest.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Before you start"
+        },
+        {
+          "type": "paragraph",
+          "text": "Install the locked dependencies and start the catalog locally. Search by a runtime name, a panel variable or a Docker image."
+        },
+        {
+          "type": "heading",
+          "text": "First run"
+        },
+        {
+          "type": "paragraph",
+          "text": "Open a collection, compare the variables and source repository, and make sure the chosen egg matches the target panel. Download the JSON from the selected version."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "bun install --frozen-lockfile\nbun run dev"
+        },
+        {
+          "type": "heading",
+          "text": "Check the result"
+        },
+        {
+          "type": "paragraph",
+          "text": "Use an empty test server first. Compare the imported startup command and variable list with the source definition. Refresh the catalog from its source when a published definition changes."
+        },
+        {
+          "type": "details",
+          "title": "A changed egg is missing",
+          "text": "Check the discovery filters and latest sync run. Compare the generated catalog with the selected source branch before rebuilding the frontend."
+        },
+        {
+          "type": "source",
+          "path": "egg-sources.json",
+          "text": "Configuration reference"
+        }
+      ]
+    },
+    {
+      "slug": "system-design",
+      "title": "Architecture and settings",
+      "summary": "Trace potenfyr-nest through its implementation and identify the settings that change the result.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "How the parts fit together"
+        },
+        {
+          "type": "architecture",
+          "stages": [
+            "Discovery settings",
+            "Source scan",
+            "Generated catalog",
+            "Search and download"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Discovery uses the organization and explicit source configuration. The sync script produces the catalog and seed consumed by the UI. The build creates static assets and the scheduled workflow prerenders the site. Direct edits to a generated entry disappear during the next sync."
+        },
+        {
+          "type": "heading",
+          "text": "Settings and behavior"
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Control",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "org",
+              "Select the organization whose collections are discovered."
+            ],
+            [
+              "exclude",
+              "Exclude particular repositories from discovery."
+            ],
+            [
+              "sources",
+              "Describe explicit inputs in the format accepted by the discovery script."
+            ],
+            [
+              "public/data/catalog.json",
+              "Inspect the published snapshot when comparing UI results with the source."
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Implementation map"
+        },
+        {
+          "type": "source",
+          "text": "Collection discovery",
+          "path": "scripts/discover-eggs.mjs"
+        },
+        {
+          "type": "source",
+          "text": "Mirror and catalog generation",
+          "path": "scripts/sync-eggs.sh"
+        },
+        {
+          "type": "source",
+          "text": "Search interface",
+          "path": "src/pages/Landing.tsx"
+        },
+        {
+          "type": "source",
+          "text": "Static page generation",
+          "path": "scripts/prerender.mjs"
+        }
+      ]
+    },
+    {
+      "slug": "delivery-guide",
+      "title": "Tests and delivery",
+      "summary": "Run local checks and understand how changes to potenfyr-nest reach users.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Local checks"
+        },
+        {
+          "type": "paragraph",
+          "text": "Run from the repository root in a clean checkout with the project toolchain installed."
+        },
+        {
+          "type": "code",
+          "language": "bash",
+          "text": "bun test tests/catalog.test.ts\nbun run build"
+        },
+        {
+          "type": "paragraph",
+          "text": "Check the discovery fixtures and compare collection and variable counts with the generated data. The sync workflow runs every 30 minutes and has separate sync and deployment jobs."
+        },
+        {
+          "type": "source",
+          "text": "Inspect the check or its implementation",
+          "path": "tests/discovery.test.mjs"
+        },
+        {
+          "type": "heading",
+          "text": "Automation triggers"
+        },
+        {
+          "type": "paragraph",
+          "text": "The sync job refreshes the generated data and project README. After deployment, check the JSON snapshot and a direct collection link. A successful discovery run alone does not confirm a Pages deployment."
+        },
+        {
+          "type": "source",
+          "text": "Sync Eggs and Deploy Site",
+          "path": ".github/workflows/sync.yml"
+        },
+        {
+          "type": "paragraph",
+          "text": "Triggered by */30 * * * * UTC · workflow dispatch · push (branches master / paths-ignore **.md)."
+        },
+        {
+          "type": "table",
+          "columns": [
+            "Job",
+            "Requires",
+            "Selected steps or reusable workflow"
+          ],
+          "rows": [
+            [
+              "sync",
+              "No prerequisite job",
+              "Checkout / Sync catalog, egg mirrors and README"
+            ],
+            [
+              "deploy",
+              "sync",
+              "Setup Pages / Upload site / Deploy to GitHub Pages"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Inspect a run"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "Open Actions and match the branch and commit to the change you are checking.",
+            "Inspect the first failed job and its prerequisites. A skipped job may have a branch filter or a failed dependency.",
+            "For published artifacts, compare the revision and filename with the release or deployment record before distributing it."
+          ]
+        },
+        {
+          "type": "link",
+          "text": "View workflow runs",
+          "href": "https://github.com/PotenFYR-Studios/potenfyr-nest/actions"
+        },
+        {
+          "type": "link",
+          "text": "Browse release history",
+          "href": "https://github.com/PotenFYR-Studios/potenfyr-nest/releases"
+        }
+      ]
+    },
+    {
+      "slug": "walkthrough",
+      "title": "potenfyr-nest walkthrough",
+      "summary": "Browse the catalog and compare collections in the quick-install view.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Catalog home"
+        },
+        {
+          "type": "paragraph",
+          "text": "The landing page summarizes the available collections. Choose a collection or search for a specific template."
+        },
+        {
+          "type": "image",
+          "src": "assets/preview.png",
+          "alt": "potenfyr-nest · Catalog home"
+        },
+        {
+          "type": "heading",
+          "text": "Egg collections"
+        },
+        {
+          "type": "paragraph",
+          "text": "Compare the results and open Inspect to see the variables, image choices and panel guide for an egg."
+        },
+        {
+          "type": "image",
+          "src": "assets/detail.png",
+          "alt": "potenfyr-nest · Egg collections"
+        }
+      ]
+    }
+  ],
+  "logo": "assets/logo.png"
+}

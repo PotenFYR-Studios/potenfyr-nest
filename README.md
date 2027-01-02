@@ -1,4 +1,6 @@
 <!-- markdownlint-disable -->
+<p align="center"><img src="docs/assets/logo.png" width="88" height="88" alt="potenfyr-nest logo"></p>
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8b5cf6,50:ec4899,100:f97316&height=220&section=header&text=PotenFYR%20Nest&fontSize=52&fontColor=ffffff&fontAlignY=34&animation=twinkling" width="100%" alt="PotenFYR Nest banner"/>
@@ -34,6 +36,16 @@ carries every engine in one image and installs the one you pick on demand.
 <!-- NEST:START:stats -->
 > 🥚 **4** collections · **4** eggs · **162** variables: generated `2026-12-31T08:48:17Z`, refreshed by every sync run.
 <!-- NEST:END:stats -->
+
+<!-- walkthrough -->
+## Visual walkthrough
+
+Browse the catalog and compare collections in the quick-install view.
+
+[![Catalog home followed by egg collections](docs/assets/walkthrough.gif)](https://docs.potenfyr.in/repo/potenfyr-nest/)
+
+[1. Catalog home](docs/assets/preview.png) · [2. Egg collections](docs/assets/detail.png) · [Open documentation](https://docs.potenfyr.in/repo/potenfyr-nest/)
+<!-- /walkthrough -->
 
 ## 🪄 Why multi eggs?
 
